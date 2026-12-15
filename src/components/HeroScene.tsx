@@ -5,7 +5,7 @@ import orb from "@/assets/hero-orb.jpg";
 
 const chips = [
   { icon: Bot, label: "AI chatbots", className: "left-2 top-[12%] md:-left-6", depth: 90, delay: 0 },
-  { icon: Zap, label: "Automation", className: "right-2 top-[46%] md:-right-2", depth: 120, delay: 0.8 },
+  { icon: Zap, label: "Automation", className: "right-0 top-[46%]", depth: 120, delay: 0.8 },
   { icon: BarChart3, label: "Analytics", className: "left-[8%] bottom-[8%]", depth: 70, delay: 1.6 },
 ];
 

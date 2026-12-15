@@ -1,4 +1,6 @@
-import { Card, CardContent } from "@/components/ui/card";
+import { PageHeader } from "@/components/PageHeader";
+import { Card, CardContent } from "@/components/motion/Card";
+import { CountUp } from "@/components/motion/CountUp";
 import { Target, Eye, Award, Users, Lightbulb, Shield } from "lucide-react";
 
 const About = () => {
@@ -26,24 +28,16 @@ const About = () => {
   ];
 
   const achievements = [
-    { number: "500+", label: "Projects Delivered" },
-    { number: "98%", label: "Client Satisfaction" },
-    { number: "50+", label: "AI Experts" },
-    { number: "10+", label: "Years Experience" },
+    { number: 7, label: "AI services" },
+    { number: 5, label: "Ready-made products" },
+    { number: 3, label: "Pricing plans" },
+    { number: 14, label: "Day free trial" },
   ];
 
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="py-20 bg-gradient-subtle">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6">About AwsQuality</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            We're on a mission to make AI accessible and practical for businesses of all sizes, 
-            helping them unlock unprecedented growth and efficiency.
-          </p>
-        </div>
-      </section>
+      <PageHeader title="About AwsQuality" text="We're on a mission to make AI accessible and practical for businesses of all sizes, helping them unlock unprecedented growth and efficiency." />
 
       {/* Mission & Vision */}
       <section className="py-20">
@@ -122,11 +116,11 @@ const About = () => {
       {/* Achievements */}
       <section className="py-20 bg-gradient-primary text-white">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-12">Our Track Record</h2>
+          <h2 className="text-4xl font-bold text-center mb-12">What we offer</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {achievements.map((achievement, index) => (
               <div key={index} className="text-center">
-                <div className="text-5xl font-bold mb-2">{achievement.number}</div>
+                <div className="text-5xl font-bold mb-2"><CountUp to={achievement.number} /></div>
                 <div className="text-lg opacity-90">{achievement.label}</div>
               </div>
             ))}
@@ -139,18 +133,18 @@ const About = () => {
         <div className="container mx-auto px-4">
           <h2 className="text-4xl font-bold text-center mb-6">Meet Our Leadership</h2>
           <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Our team combines decades of experience in AI, software development, and business transformation.
+            The people who plan, build and support your projects.
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {[
-              { name: "Dr. Prem Verma", role: "Founder & CEO", description: "15+ years in AI & Machine Learning" },
-              { name: "Tanisk Gowshami", role: "CTO", description: "Former AI Lead at Fortune 500" },
-              { name: "Shwet Chouray", role: "Head of Solutions", description: "Expert in Business Automation" },
+              { name: "Dr. Prem Verma", role: "Founder & CEO", description: "Sets direction and leads client work" },
+              { name: "Tanisk Gowshami", role: "CTO", description: "Leads engineering and delivery" },
+              { name: "Shwet Chouray", role: "Head of Solutions", description: "Designs automation projects with clients" },
             ].map((member, index) => (
               <Card key={index}>
                 <CardContent className="pt-8 text-center">
-                  <div className="w-24 h-24 bg-gradient-primary rounded-full mx-auto mb-4" />
+                  <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-primary text-3xl font-semibold text-white shadow-lg">{member.name.replace("Dr. ", "").split(" ").map((w) => w[0]).join("")}</div>
                   <h3 className="text-xl font-semibold mb-1">{member.name}</h3>
                   <p className="text-primary font-medium mb-2">{member.role}</p>
                   <p className="text-sm text-muted-foreground">{member.description}</p>

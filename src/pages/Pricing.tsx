@@ -1,4 +1,5 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/PageHeader";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/motion/Card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Check, X } from "lucide-react";
@@ -93,14 +94,7 @@ const Pricing = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="py-20 bg-gradient-subtle">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6">Simple, Transparent Pricing</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Choose the plan that fits your needs. All plans include 14-day free trial.
-          </p>
-        </div>
-      </section>
+      <PageHeader title="Simple, Transparent Pricing" text="Choose the plan that fits your needs. All plans include 14-day free trial." />
 
       {/* Pricing Cards */}
       <section className="py-20">
@@ -111,9 +105,10 @@ const Pricing = () => {
                 key={index}
                 className={`relative ${
                   plan.highlighted
-                    ? "border-primary shadow-elegant scale-105"
+                    ? "border-primary shadow-elegant"
                     : ""
                 }`}
+                style={plan.highlighted ? { scale: 1.04 } : undefined}
               >
                 {plan.highlighted && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-primary text-white px-4 py-1 rounded-full text-sm font-semibold">

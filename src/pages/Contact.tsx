@@ -1,5 +1,6 @@
+import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/motion/Card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
@@ -40,17 +41,7 @@ const Contact = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section ref={heroRef.ref} className="py-20 bg-gradient-subtle">
-        <div className={cn(
-          "container mx-auto px-4 text-center transition-all duration-700",
-          heroRef.isVisible ? "opacity-100 animate-slide-down" : "opacity-0"
-        )}>
-          <h1 className="text-5xl font-bold mb-6">Get in Touch</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Ready to transform your business with AI? Let's start the conversation.
-          </p>
-        </div>
-      </section>
+      <PageHeader title="Get in Touch" text="Ready to transform your business with AI? Let's start the conversation." />
 
       {/* Contact Form & Info */}
       <section ref={formRef.ref} className="py-20">
@@ -91,7 +82,7 @@ const Contact = () => {
                         type="email"
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="premv6264@gmail.com"
+                        placeholder="you@company.com"
                         required
                       />
                     </div>

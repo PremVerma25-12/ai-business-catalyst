@@ -1,13 +1,15 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/PageHeader";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/motion/Card";
 import { Button } from "@/components/ui/button";
+import { BlogCover } from "@/components/BlogCover";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 
 const Blog = () => {
   const posts = [
     {
-      title: "How AI is Transforming Business Operations in 2024",
+      title: "How AI is Transforming Business Operations in 2026",
       excerpt: "Discover the latest trends in business AI automation and how companies are leveraging artificial intelligence to streamline operations, reduce costs, and accelerate growth.",
-      date: "March 15, 2024",
+      date: "November 18, 2026",
       readTime: "8 min read",
       category: "AI Trends",
       image: "bg-gradient-to-br from-blue-500 to-blue-700",
@@ -15,7 +17,7 @@ const Blog = () => {
     {
       title: "The Future of Automation: What to Expect",
       excerpt: "Explore upcoming innovations in automation technology, from hyper-automation to intelligent process automation, and what it means for your business strategy.",
-      date: "March 12, 2024",
+      date: "November 4, 2026",
       readTime: "6 min read",
       category: "Automation",
       image: "bg-gradient-to-br from-purple-500 to-purple-700",
@@ -23,15 +25,15 @@ const Blog = () => {
     {
       title: "AI for Small Businesses: A Practical Guide",
       excerpt: "Learn how small and medium-sized businesses can leverage AI tools without breaking the bank. Practical tips, real examples, and implementation strategies included.",
-      date: "March 8, 2024",
+      date: "October 21, 2026",
       readTime: "10 min read",
       category: "Small Business",
       image: "bg-gradient-to-br from-green-500 to-green-700",
     },
     {
       title: "Understanding Predictive Analytics and Its Impact",
-      excerpt: "Deep dive into predictive analytics: how it works, why it matters, and real-world applications that are delivering measurable ROI for businesses worldwide.",
-      date: "March 5, 2024",
+      excerpt: "Deep dive into predictive analytics: how it works, why it matters, and examples of where it helps and how to start small.",
+      date: "October 6, 2026",
       readTime: "7 min read",
       category: "Analytics",
       image: "bg-gradient-to-br from-orange-500 to-orange-700",
@@ -43,14 +45,7 @@ const Blog = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="py-20 bg-gradient-subtle">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6">AI Insights & Updates</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Stay informed with the latest trends, tips, and best practices in AI and business automation
-          </p>
-        </div>
-      </section>
+      <PageHeader title="AI Insights & Updates" text="Stay informed with the latest trends, tips, and best practices in AI and business automation" />
 
       {/* Categories */}
       <section className="py-8 border-b border-border">
@@ -74,7 +69,7 @@ const Blog = () => {
         <div className="container mx-auto px-4">
           <Card className="overflow-hidden hover:shadow-elegant transition-shadow">
             <div className="grid md:grid-cols-2 gap-0">
-              <div className={`${posts[0].image} h-64 md:h-auto`} />
+              <BlogCover category={posts[0].category} className="h-64 md:h-auto" />
               <div className="p-8 flex flex-col justify-center">
                 <span className="text-primary font-semibold text-sm mb-2">
                   Featured Post
@@ -103,7 +98,7 @@ const Blog = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.slice(1).map((post, index) => (
               <Card key={index} className="overflow-hidden hover:shadow-elegant transition-shadow hover:-translate-y-1 transition-transform duration-300">
-                <div className={`${post.image} h-48`} />
+                <BlogCover category={post.category} className="h-48" />
                 <CardHeader>
                   <span className="text-primary font-semibold text-sm">
                     {post.category}
@@ -139,9 +134,9 @@ const Blog = () => {
             <input
               type="email"
               placeholder="Enter your email"
-              className="flex-1 px-4 py-3 rounded-lg text-foreground"
+              className="flex-1 px-4 py-3 rounded-lg text-slate-900 bg-white"
             />
-            <Button variant="outline" className="bg-white text-foreground hover:bg-gray-100">
+            <Button variant="outline" className="bg-white text-slate-900 hover:bg-gray-100">
               Subscribe
             </Button>
           </div>

@@ -1,6 +1,8 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/PageHeader";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/motion/Card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { ProductMock } from "@/components/ProductMock";
 import { Bot, Database, FileText, Users, BarChart3, CheckCircle } from "lucide-react";
 
 const Products = () => {
@@ -8,6 +10,7 @@ const Products = () => {
     {
       icon: Bot,
       name: "AI Chatbot Tool",
+      kind: "chatbot" as const,
       tagline: "Intelligent Customer Conversations",
       overview: "Deploy production-ready chatbots in minutes with our no-code platform. Train on your data, customize responses, and provide 24/7 support.",
       features: [
@@ -23,6 +26,7 @@ const Products = () => {
     {
       icon: Database,
       name: "AI CRM System",
+      kind: "crm" as const,
       tagline: "Smart Customer Relationship Management",
       overview: "CRM powered by AI that predicts customer behavior, automates follow-ups, and helps close more deals faster.",
       features: [
@@ -38,6 +42,7 @@ const Products = () => {
     {
       icon: FileText,
       name: "AI Document Automation Tool",
+      kind: "docs" as const,
       tagline: "Intelligent Document Processing",
       overview: "Extract, classify, and process documents automatically. From invoices to contracts, let AI handle your paperwork.",
       features: [
@@ -53,6 +58,7 @@ const Products = () => {
     {
       icon: Users,
       name: "AI HR Screening Tool",
+      kind: "hr" as const,
       tagline: "Smarter Hiring Decisions",
       overview: "Screen resumes, schedule interviews, and find the best candidates faster with AI-powered recruitment automation.",
       features: [
@@ -68,6 +74,7 @@ const Products = () => {
     {
       icon: BarChart3,
       name: "AI Data Dashboard",
+      kind: "dashboard" as const,
       tagline: "Real-Time Business Intelligence",
       overview: "Visualize your data with intelligent dashboards that automatically surface insights and anomalies.",
       features: [
@@ -85,14 +92,7 @@ const Products = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="py-20 bg-gradient-subtle">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6">AI-Powered Products</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Ready-to-use AI tools that integrate seamlessly with your existing workflows
-          </p>
-        </div>
-      </section>
+      <PageHeader title="AI-Powered Products" text="Ready-to-use AI tools that integrate seamlessly with your existing workflows" />
 
       {/* Products */}
       <section className="py-20">
@@ -124,7 +124,7 @@ const Products = () => {
                     </div>
                   </div>
 
-                  {/* Features & Screenshot Placeholder */}
+                  {/* Features and sample interface */}
                   <div className="bg-secondary/30 p-8">
                     <h3 className="font-semibold text-lg mb-4">Key Features</h3>
                     <ul className="space-y-3 mb-6">
@@ -136,10 +136,7 @@ const Products = () => {
                       ))}
                     </ul>
 
-                    {/* Screenshot Placeholder */}
-                    <div className="bg-gradient-dark rounded-lg h-48 flex items-center justify-center text-white/50">
-                      <span>Product Screenshot</span>
-                    </div>
+                    <ProductMock kind={product.kind} />
                   </div>
                 </div>
               </Card>
@@ -155,7 +152,7 @@ const Products = () => {
           <p className="text-xl mb-8 opacity-90">
             14-day free trial • No credit card required • Cancel anytime
           </p>
-          <Button asChild size="lg" variant="outline" className="bg-white text-foreground hover:bg-gray-100">
+          <Button asChild size="lg" variant="outline" className="bg-white text-slate-900 hover:bg-gray-100">
             <Link to="/contact">Start Free Trial</Link>
           </Button>
         </div>

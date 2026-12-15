@@ -1,4 +1,5 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/PageHeader";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/motion/Card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Bot, Workflow, BarChart3, Brain, Mail, TrendingUp, Zap, CheckCircle } from "lucide-react";
@@ -16,9 +17,9 @@ const Services = () => {
         "Sentiment analysis",
       ],
       benefits: [
-        "Reduce support costs by up to 70%",
+        "Lower the cost of routine support",
         "Instant responses 24/7",
-        "Handle unlimited simultaneous conversations",
+        "Handle many conversations at once",
       ],
       useCases: ["E-commerce stores", "SaaS platforms", "Healthcare providers"],
     },
@@ -33,7 +34,7 @@ const Services = () => {
         "Workflow orchestration",
       ],
       benefits: [
-        "Save 40+ hours per employee monthly",
+        "Free up hours of routine work each month",
         "Eliminate human errors",
         "Scalable automation solutions",
       ],
@@ -129,14 +130,7 @@ const Services = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="py-20 bg-gradient-subtle">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6">AI Services That Drive Results</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Comprehensive AI solutions designed to automate, optimize, and transform your business operations.
-          </p>
-        </div>
-      </section>
+      <PageHeader title="AI Services That Drive Results" text="Comprehensive AI solutions designed to automate, optimize, and transform your business operations." />
 
       {/* Services List */}
       <section className="py-20">
@@ -210,7 +204,7 @@ const Services = () => {
           <p className="text-xl mb-8 opacity-90">
             Let's discuss which AI solutions are right for your business
           </p>
-          <Button asChild size="lg" variant="outline" className="bg-white text-foreground hover:bg-gray-100">
+          <Button asChild size="lg" variant="outline" className="bg-white text-slate-900 hover:bg-gray-100">
             <Link to="/contact">Schedule Consultation</Link>
           </Button>
         </div>

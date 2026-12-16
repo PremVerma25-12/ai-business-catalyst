@@ -2,4 +2,6 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(<App />);
+// render as the welcome curtain lifts, so the page's entrance is seen
+const lifted = (window as { ideoraReady?: Promise<void> }).ideoraReady ?? Promise.resolve();
+lifted.then(() => createRoot(document.getElementById("root")!).render(<App />));

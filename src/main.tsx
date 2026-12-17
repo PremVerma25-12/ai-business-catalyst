@@ -3,5 +3,5 @@ import App from "./App.tsx";
 import "./index.css";
 
 // render as the welcome curtain lifts, so the page's entrance is seen
-const lifted = (window as { ideoraReady?: Promise<void> }).ideoraReady ?? Promise.resolve();
+const lifted = (window as { idreamReady?: Promise<void> }).idreamReady ?? Promise.resolve();
 lifted.then(() => createRoot(document.getElementById("root")!).render(<App />));
